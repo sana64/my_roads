@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мои дороги — личная карта путешествий</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7;
+    --ink:#2b2a26;
+    --muted:#6f6a5f;
+    --accent:#3f6b52;
+    --accent2:#b5652f;
+    --card:#fffdf7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+  }
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.15}
+
+  /* ---------- HERO ---------- */
+  header{
+    min-height:72vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:6vw 8vw;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(63,107,82,.18), transparent 45%),
+      radial-gradient(circle at 85% 70%, rgba(181,101,47,.16), transparent 45%),
+      var(--bg);
+    position:relative;overflow:hidden;
+  }
+  header::after{
+    content:"✦";
+    position:absolute;right:8vw;top:10vh;
+    font-size:14vw;color:rgba(63,107,82,.08);
+    font-family:'Cormorant Garamond',serif;
+  }
+  .kicker{
+    text-transform:uppercase;letter-spacing:.35em;
+    font-size:.72rem;color:var(--accent);margin-bottom:1.4rem;
+  }
+  header h1{font-size:clamp(2.6rem,7vw,5.5rem);max-width:14ch}
+  header p{
+    margin-top:1.6rem;max-width:52ch;color:var(--muted);
+    font-size:clamp(1rem,1.5vw,1.15rem);
+  }
+  .counters{
+    display:flex;gap:2.5rem;margin-top:2.8rem;flex-wrap:wrap;
+  }
+  .counter b{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.6rem;display:block;color:var(--accent);
+  }
+  .counter span{font-size:.85rem;color:var(--muted);letter-spacing:.08em}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:5rem 8vw}
+  section h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.6rem}
+  .sub{color:var(--muted);margin-bottom:2.6rem;max-width:60ch}
+
+  /* ---------- GEO CARDS ---------- */
+  .geo-grid{
+    display:grid;gap:1.2rem;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  }
+  .geo-card{
+    background:var(--card);
+    border-radius:18px;padding:1.5rem;
+    border:1px solid rgba(43,42,38,.07);
+    transition:.25s;
+  }
+  .geo-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -28px rgba(43,42,38,.45)}
+  .geo-card h3{font-size:1.3rem;margin-bottom:.4rem;color:var(--accent)}
+  .geo-card p{font-size:.92rem;color:var(--muted)}
+  .tag{
+    display:inline-block;font-size:.68rem;letter-spacing:.12em;
+    text-transform:uppercase;padding:.25rem .6rem;border-radius:6px;
+    margin-bottom:.7rem;background:rgba(181,101,47,.12);color:var(--accent2);
+  }
+  .tag.green{background:rgba(63,107,82,.13);color:var(--accent)}
+
+  /* ---------- MAP ---------- */
+  .map-wrap{
+    border-radius:24px;overflow:hidden;
+    border:1px solid rgba(43,42,38,.1);
+    height:520px;
+  }
+  iframe{width:100%;height:100%;border:0;filter:grayscale(.15) contrast(1.02)}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;padding:4rem 8vw 5rem;
+    color:var(--muted);font-size:.9rem;
+    border-top:1px solid rgba(43,42,38,.08);
+  }
+  footer b{color:var(--accent);font-family:'Cormorant Garamond',serif;font-size:1.4rem;display:block;margin-bottom:.4rem}
+
+  @media(max-width:600px){
+    .counters{gap:1.6rem}
+    .counter b{font-size:2rem}
+    section{padding:3.5rem 6vw}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Личная карта дорог</div>
+  <h1>Там, где я была</h1>
+  <p>Леса Прибалтики и Карелии, Белое море и Поволжье, дворы Ростова Великого и улочки Вильнюса.
+     С рюкзаком, волшебными пейзажами и удивительными людьми по соседству.</p>
+  <div class="counters">
+    <div class="counter"><b>10+</b><span>стран и регионов</span></div>
+    <div class="counter"><b>20+</b><span>городов, где жила</span></div>
+    <div class="counter"><b>100+</b><span>тысяч километров в дороге</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>География</h2>
+  <p class="sub">Места, где я действительно жила — иногда месяцами, иногда неделями.</p>
+  <div class="geo-grid">
+
+    <div class="geo-card">
+      <span class="tag green">природа</span>
+      <h3>Леса и север</h3>
+      <p>Леса Прибалтики, Беларуси, Карелии. Белое море. Норвегия. Озеро Эльтон.</p>
+    </div>
+
+    <div class="geo-card">
+      <span class="tag">зарубежье</span>
+      <h3>Страны</h3>
+      <p>Грузия, Турция, Литва, Польша, Норвегия.</p>
+    </div>
+
+    <div class="geo-card">
+      <span class="tag green">Поволжье</span>
+      <h3>Города Поволжья</h3>
+      <p>Жила во многих городах — от Пензы и Саратова до Череповца и Марий Эл.</p>
+    </div>
+
+    <div class="geo-card">
+      <span class="tag green">области</span>
+      <h3>Центр</h3>
+      <p>Ярославская, Ивановская, Калужская области.</p>
+    </div>
+
+    <div class="geo-card">
+      <span class="tag">сейчас</span>
+      <h3>Красногорск</h3>
+      <p>Текущая точка на карте.</p>
+    </div>
+
+    <div class="geo-card">
+      <span class="tag">север</span>
+      <h3>Север и Балтика</h3>
+      <p>Вологодская область, Карелия, Архангельск, Берген.</p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Карта</h2>
+  <p class="sub">Приблизительный охват — от Балтики и Норвегии до Поволжья и Грузии.</p>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.openstreetmap.org/export/embed.html?bbox=5%2C40%2C50%2C70&layer=mapnik"
+      loading="lazy" title="Карта путешествий">
+    </iframe>
+  </div>
+</section>
+
+<footer>
+  <b>Дорога — это дом</b>
+  Сайт-визитка · сделано с любовью к маршрутам
+</footer>
+
+</body>
+</html>
